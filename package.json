@@ -1,0 +1,14 @@
+{
+  "name": "hearthlog",
+  "version": "0.1.0",
+  "description": "Terminal prompt toolbox for capturing ideas and revisiting them later.",
+  "license": "MIT",
+  "main": "bin/hearth.js",
+  "scripts": {
+    "start": "node bin/hearth.js"
+  },
+  "dependencies": {
+    "commander": "^10.0.0",
+    "chalk": "^5.0.0"
+  }
+}
