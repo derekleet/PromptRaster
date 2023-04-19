@@ -1,0 +1,43 @@
+#!/usr/bin/env node
+
+const { program } = require('commander');
+const chalk = require('chalk');
+const { captureSnippet, listStash } = require('../src/stashes');
+const { generatePrompt } = require('../src/promptors');
+const { planRevisit } = require('../src/scheduler');
+
+program.name('hearth').description('HearthLog companion CLI');
+
+program
+  .command('capture <text>')
+  .description('Save a quick idea or micro-journal entry')
+  .option('-t, --tag <tag>', 'Tag this entry and keep it searchable')
+  .action((text, options) => {
+    const result = captureSnippet(text, options.tag);
+    console.log(chalk.green('Captured:'), result.id, '- ‘‘' + result.text + '’’');
+  });
+
+program
+  .command('prompt')
+  .description('Ask HearthLog for a creative prompt or reminder')
+  .option('-m, --mood <mood>', 'Guide the prompt with an energy mood')
+  .action((options) => {
+    console.log(chalk.cyan(generatePrompt(options.mood)));
+  });
+
+program
+  .command('plan')
+  .description('Get a gentle revisit suggestion for stored snippets')
+  .action(() => {
+    console.log(chalk.yellow(planRevisit()));
+  });
+
+program
+  .command('stash')
+  .description('List what has been captured so far')
+  .action(() => {
+    const stash = listStash();
+    stash.forEach((item) => console.log(chalk.dim(item.id + ': ' + item.text)));
+  });
+
+program.parse(process.argv);
