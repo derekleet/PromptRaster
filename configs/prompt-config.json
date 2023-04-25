@@ -1,0 +1,20 @@
+{
+  "base": [
+    "What small idea could turn into a weekend mini-project?",
+    "Describe a tiny improvement you can make to your workflow today.",
+    "What sensation or sound should you remember from this afternoon?",
+    "If you had 15 minutes tonight, what would you sketch or prototype?"
+  ],
+  "moods": {
+    "calm": [
+      "Describe a comforting ritual you can do with a cup of tea.",
+      "Think of a field you would like to study for 20 minutes and write it down.",
+      "List three themes that felt soothing this week."
+    ],
+    "energized": [
+      "Name a quick experiment that could excite someone on the team.",
+      "What song would you pace out to when coding your next feature?",
+      "What bold idea do you keep postponing?"
+    ]
+  }
+}
