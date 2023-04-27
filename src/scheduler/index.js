@@ -1,10 +1,12 @@
+const { listStash } = require('../stashes');
+
 function planRevisit() {
-  const hints = [
-    'Revisit your idea tomorrow night for 20 minutes.',
-    'Give the captured snippet a one-minute voice memo next time you commute.',
-    'Schedule a quick sketch session 3 evenings from now to explore it further.'
-  ];
-  return hints[Math.floor(Math.random() * hints.length)];
+  const stash = listStash();
+  if (!stash.length) {
+    return 'No stash yet — capture a thought and HearthLog will gently nudge you back later.';
+  }
+  const candidate = stash[Math.floor(Math.random() * stash.length)];
+  return `Revisit the ${candidate.tag} note captured on ${new Date(candidate.savedAt).toLocaleDateString()} for a quick follow-up.`;
 }
 
 module.exports = {
