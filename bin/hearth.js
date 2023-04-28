@@ -2,7 +2,7 @@
 
 const { program } = require('commander');
 const chalk = require('chalk');
-const { captureSnippet, listStash } = require('../src/stashes');
+const { captureSnippet, listStash, summarizeTags } = require('../src/stashes');
 const { generatePrompt } = require('../src/promptors');
 const { planRevisit } = require('../src/scheduler');
 
@@ -38,6 +38,20 @@ program
   .action(() => {
     const stash = listStash();
     stash.forEach((item) => console.log(chalk.dim(item.id + ': ' + item.text)));
+  });
+
+program
+  .command('summary')
+  .description('Summarize captured tags and their frequency')
+  .action(() => {
+    const tags = summarizeTags();
+    if (!Object.keys(tags).length) {
+      console.log(chalk.magenta('No tags recorded yet.'));
+      return;
+    }
+    Object.entries(tags).forEach(([tag, count]) => {
+      console.log(chalk.magenta(`${tag}: ${count}`));
+    });
   });
 
 program.parse(process.argv);

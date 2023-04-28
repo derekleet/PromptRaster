@@ -36,7 +36,17 @@ function listStash() {
   return readStash();
 }
 
+function summarizeTags() {
+  const stash = readStash();
+  return stash.reduce((acc, entry) => {
+    const bucket = entry.tag || 'note';
+    acc[bucket] = (acc[bucket] || 0) + 1;
+    return acc;
+  }, {});
+}
+
 module.exports = {
   captureSnippet,
-  listStash
+  listStash,
+  summarizeTags
 };
