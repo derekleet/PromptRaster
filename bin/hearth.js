@@ -5,6 +5,7 @@ const chalk = require('chalk');
 const { captureSnippet, listStash, summarizeTags } = require('../src/stashes');
 const { generatePrompt } = require('../src/promptors');
 const { planRevisit } = require('../src/scheduler');
+const { summarizeTrend } = require('../src/analysis/trend');
 
 program.name('hearth').description('HearthLog companion CLI');
 
@@ -51,6 +52,22 @@ program
     }
     Object.entries(tags).forEach(([tag, count]) => {
       console.log(chalk.magenta(`${tag}: ${count}`));
+    });
+  });
+
+program
+  .command('analysis')
+  .description('Show a quick summary of recent HearthLog activity')
+  .action(() => {
+    const trend = summarizeTrend();
+    console.log(chalk.blueBright(`Logged entries: ${trend.total}`));
+    if (!trend.latestId) {
+      console.log(chalk.blueBright('No entries to review yet.'));
+      return;
+    }
+    console.log(chalk.blueBright(`Latest entry ${trend.latestId} (${trend.latestTag})`));
+    Object.entries(trend.daily).forEach(([day, count]) => {
+      console.log(chalk.blueBright(`${day}: ${count}`));
     });
   });
 
