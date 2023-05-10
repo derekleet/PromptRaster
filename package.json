@@ -5,7 +5,8 @@
   "license": "MIT",
   "main": "bin/hearth.js",
   "scripts": {
-    "start": "node bin/hearth.js"
+    "start": "node bin/hearth.js",
+    "test": "node tests/promptors.test.js && node tests/stashes.test.js"
   },
   "dependencies": {
     "commander": "^10.0.0",
