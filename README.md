@@ -20,3 +20,12 @@ HearthLog is a solo passion project aiming to capture the flutter of everyday cr
 3. Iterate on prompts and weights from `configs/prompt-config.json` to keep things feeling personal.
 
 This repo is intentionally lightweight and avoids heavy dependencies so I can keep tweaking while waiting for other tasks to finish.
+
+## CLI Commands
+
+- `hearth capture <text>` saves a quick note or idea with optional `--tag` or `--mood`.
+- `hearth prompt` gives a prompt tailored to moods such as `calm` or `energized`.
+- `hearth plan` surfaces one stash entry to revisit later.
+- `hearth stash` prints every arrived snippet with its id.
+- `hearth summary` aggregates tag counts so I know what themes are surfacing.
+- `hearth analysis` reports captured totals and daily trends.
